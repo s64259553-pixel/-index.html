@@ -2,100 +2,123 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Cosmos Cases</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cosmos Cases — westik</title>
 <script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:radial-gradient(circle at top,#221647 0%,#0c091a 65%,#06040d 100%);color:#fff;min-height:100vh;padding:16px;user-select:none;overflow-x:hidden}
-.hero{background:linear-gradient(135deg,#6a11cb 0%,#2575fc 55%,#ff007f 100%);border-radius:20px;padding:20px 16px;text-align:center;margin-bottom:14px;box-shadow:0 10px 30px rgba(106,17,203,.5);border:1px solid rgba(255,255,255,.25)}
-.hero h1{font-size:24px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.4)}
-.hero p{font-size:13px;opacity:.92;margin-top:4px}
-.bar{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.08);padding:12px 16px;border-radius:16px;margin-bottom:16px;border:1px solid rgba(255,255,255,.12)}
-.bal{font-size:20px;font-weight:800;color:#ffd700;text-shadow:0 0 12px rgba(255,215,0,.5)}
-.roulette{position:relative;width:100%;height:114px;background:rgba(14,11,28,.9);border-radius:18px;overflow:hidden;margin-bottom:20px;border:2px solid #6c47ff;box-shadow:0 0 25px rgba(108,71,255,.4);display:flex;align-items:center}
-.ptr{position:absolute;left:50%;top:0;bottom:0;width:4px;background:linear-gradient(#ff007f,#ffd700,#ff007f);z-index:10;transform:translateX(-50%);box-shadow:0 0 12px #ff007f}
-.track{display:flex;gap:10px;padding-left:50%;will-change:transform}
-.card{min-width:84px;height:86px;background:linear-gradient(180deg,#2c2552 0%,#18142e 100%);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;border-bottom:4px solid #ffd700}
-.card span{font-size:11px;color:#e0dcff;margin-top:4px;font-weight:600}
-.title{font-size:18px;font-weight:700;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
-.case{background:rgba(255,255,255,.07);border-radius:18px;padding:15px 10px;text-align:center;border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;justify-content:space-between}
-.c-ico{font-size:44px;margin-bottom:6px}
-.c-name{font-weight:700;font-size:14px;margin-bottom:4px}
-.c-tag{font-size:11px;color:#a59ee0;margin-bottom:10px}
-.btn{background:linear-gradient(90deg,#ff8a00,#e52e71);color:#fff;border:none;width:100%;padding:10px 6px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 4px 14px rgba(229,46,113,.4)}
-.btn:disabled{opacity:.5}
-.inv-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.clr{background:rgba(255,59,48,.2);color:#ff6b6b;border:1px solid rgba(255,59,48,.4);padding:5px 10px;border-radius:8px;font-size:12px}
-.inv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-bottom:24px}
-.inv-el{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 4px;text-align:center;font-size:28px}
-.inv-el div{font-size:10px;color:#ccc;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
-.mbox{background:linear-gradient(180deg,#2b1e5c 0%,#150f30 100%);border:2px solid #ffd700;border-radius:24px;padding:26px 22px;text-align:center;max-width:300px;width:100%;box-shadow:0 0 40px rgba(255,215,0,.4)}
-.m-ico{font-size:70px;margin:12px 0}
-.m-btn{background:linear-gradient(90deg,#00c853,#64dd17);color:#000;font-weight:800;border:none;width:100%;padding:12px;border-radius:14px;font-size:16px;margin-top:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:radial-gradient(circle at top,#221647 0%,#0c091a 65%,#06040d 100%);color:#fff;min-height:100vh;padding:14px;user-select:none;overflow-x:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 4px}
+.nb{background:rgba(108,71,255,.25);border:1px solid #6c47ff;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:800;color:#d6ccff}
+.hero{background:linear-gradient(135deg,#6a11cb,#2575fc 55%,#ff007f);border-radius:18px;padding:16px;text-align:center;margin-bottom:12px;box-shadow:0 8px 24px rgba(106,17,203,.5);border:1px solid rgba(255,255,255,.2)}
+.hero h1{font-size:22px;font-weight:800}.hero p{font-size:12px;opacity:.9;margin-top:3px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,.08);padding:10px 12px;border-radius:14px;margin-bottom:14px;border:1px solid rgba(255,255,255,.12)}
+.bal{font-size:18px;font-weight:800;color:#ffd700;white-space:nowrap}
+.bb{display:flex;gap:6px}
+.tbtn{background:linear-gradient(90deg,#ffd700,#ff9500);color:#000;border:none;padding:8px 10px;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap}
+.dbtn{background:linear-gradient(90deg,#00c853,#64dd17);color:#000;border:none;padding:8px 10px;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap}
+.dbtn:disabled{background:rgba(255,255,255,.12);color:#999;cursor:not-allowed}
+.ttl{font-size:17px;font-weight:700;margin-bottom:10px}
+.grd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.cs{background:rgba(255,255,255,.07);border-radius:16px;padding:14px 8px;text-align:center;border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;justify-content:space-between}
+.ci{font-size:42px;margin-bottom:4px}.cn{font-weight:700;font-size:14px}.ct{font-size:11px;color:#a59ee0;margin:4px 0 8px}
+.btn{background:linear-gradient(90deg,#ff8a00,#e52e71);color:#fff;border:none;width:100%;padding:9px 4px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer}
+.ih{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sa{background:rgba(52,199,89,.2);color:#4cd964;border:1px solid rgba(52,199,89,.4);padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700}
+.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:24px}
+.ie{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-bottom-width:3px;border-radius:12px;padding:8px 4px;text-align:center;font-size:26px}
+.r0{border-color:#9e9e9e}.r1{border-color:#2979ff}.r2{border-color:#d500f9}.r3{border-color:#ffd700}
+.ie .nm{font-size:11px;font-weight:600;margin-top:2px}.ie .rr{font-size:9px;opacity:.8;margin-bottom:5px}
+.sb{background:#34c759;color:#000;border:none;width:100%;padding:4px;border-radius:7px;font-size:11px;font-weight:800}
+.fs{position:fixed;inset:0;background:radial-gradient(circle at center,#2c1669 0%,#090614 85%);z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:hidden}
+.rays{position:absolute;width:600px;height:600px;background:conic-gradient(from 0deg,transparent 0deg,rgba(255,215,0,.18) 20deg,transparent 40deg,rgba(255,0,127,.18) 60deg,transparent 80deg,rgba(108,71,255,.22) 100deg,transparent 120deg);border-radius:50%;animation:spinR 6s linear infinite;pointer-events:none}
+.fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.fl.bm{animation:flA .6s ease-out}
+.sbx{font-size:110px;z-index:2;filter:drop-shadow(0 0 30px rgba(255,215,0,.6));animation:shk .45s infinite}
+.stx{font-size:18px;font-weight:800;color:#ffd700;margin-top:18px;z-index:2;text-transform:uppercase}
+.wc{display:none;flex-direction:column;align-items:center;z-index:3;animation:popW .45s cubic-bezier(.18,.89,.32,1.28)}
+.we{font-size:105px;filter:drop-shadow(0 0 35px rgba(255,215,0,.8));margin-bottom:10px}
+.wt{font-size:24px;font-weight:800}.wr{font-size:14px;font-weight:700;color:#ffd700;margin:6px 0 20px;padding:4px 14px;background:rgba(255,215,0,.15);border-radius:20px}
+.wa{display:flex;flex-direction:column;gap:10px;width:260px}
+.mbt{background:linear-gradient(90deg,#00c853,#64dd17);color:#000;font-weight:800;border:none;width:100%;padding:13px;border-radius:14px;font-size:15px;cursor:pointer}
+.mbt.s{background:rgba(255,255,255,.15);color:#fff}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:150;padding:16px}
+.mb{background:linear-gradient(180deg,#2b1e5c,#150f30);border:2px solid #ffd700;border-radius:22px;padding:24px 18px;text-align:center;max-width:310px;width:100%}
+.tgl{display:block;background:linear-gradient(90deg,#2481cc,#3390ec);color:#fff;text-decoration:none;font-weight:800;padding:13px;border-radius:14px;font-size:15px;margin:14px 0 8px}
+@keyframes spinR{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes shk{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-10deg) scale(1.06)}50%{transform:rotate(10deg) scale(1.1)}75%{transform:rotate(-8deg) scale(1.06)}}
+@keyframes flA{0%{opacity:.95}100%{opacity:0}}
+@keyframes popW{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
 </style>
 </head>
 <body>
-<div class="hero"><h1>COSMOS CASES</h1><p>10 уникальных кейсов • Бесконечные звёзды</p></div>
-<div class="bar"><div id="uName">Игрок</div><div class="bal">Баланс: ∞ ⭐️</div></div>
-<div class="roulette"><div class="ptr"></div><div class="track" id="track"></div></div>
-<div class="title">🎁 Выберите кейс (10 шт.)</div>
-<div class="grid" id="grid"></div>
-<div class="inv-head"><div class="title" style="margin:0">🎒 Подарки (<span id="cnt">0</span>)</div><button class="clr" onclick="clrInv()">Очистить</button></div>
-<div class="inv" id="inv"></div>
-<div class="modal" id="modal"><div class="mbox"><div style="font-size:20px;font-weight:800;color:#ffd700">ПОЗДРАВЛЯЕМ!</div><div class="m-ico" id="wIco">🎁</div><div style="font-size:15px">Вы выиграли: <b id="wName">Приз</b></div><button class="m-btn" onclick="document.getElementById('modal').style.display='none'">Забрать</button></div></div>
+<div class="top"><div class="nb">👑 westik</div><div style="font-size:12px;color:#a59ee0">Cosmos Cases</div></div>
+<div class="hero"><h1>COSMOS CASES</h1><p>Кейсы от 10 до 10 000 ⭐️ • Бонус 500 ⭐️ каждый день</p></div>
+<div class="bar"><div class="bal"><span id="bl">50</span> ⭐️</div><div class="bb"><button class="dbtn" id="db" onclick="cd()">🎁 +500 ⭐️</button><button class="tbtn" onclick="ot()">+ Пополнить</button></div></div>
+<div class="ttl">🎁 Выберите кейс (10 шт.)</div>
+<div class="grd" id="gd"></div>
+<div class="ih"><div class="ttl" style="margin:0">🎒 Инвентарь (<span id="cn">0</span>)</div><button class="sa" onclick="sa()">Продать всё</button></div>
+<div class="inv" id="iv"></div>
+<div class="fs" id="fs"><div class="rays"></div><div class="fl" id="fl"></div><div id="bs"><div class="sbx" id="sb">📦</div><div class="stx">Открываем кейс...</div></div><div class="wc" id="wc"><div class="we" id="wi">🎁</div><div class="wt" id="wn">Приз</div><div class="wr" id="wr">Редкость</div><div class="wa"><button class="mbt" onclick="ca()">Забрать в инвентарь</button><button class="mbt s" id="qs">Продать</button></div></div></div>
+<div class="md" id="tm"><div class="mb"><div style="font-size:20px;font-weight:800;color:#ffd700">Пополнение баланса ⭐️</div><p style="font-size:13px;color:#e0dcff;margin-top:8px">Для пополнения баланса напишите администратору в Telegram:</p><div style="font-size:22px;font-weight:900;color:#ffd700;margin-top:10px">@nixliz</div><a class="tgl" href="https://t.me" target="_blank" onclick="onx()">Написать @nixliz</a><button class="mbt s" onclick="cnx()">Скопировать @nixliz</button><button class="mbt s" style="margin-top:8px" onclick="document.getElementById('tm').style.display='none'">Закрыть</button></div></div>
 <script>
-const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();const u=tg.initDataUnsafe?.user;if(u?.first_name)document.getElementById('uName').innerText='Привет, '+u.first_name+'!';}
-const data=[
-{name:"Стартовый",ico:"📦",tag:"Базовые подарки",p:[{i:"🧸",n:"Мишка"},{i:"💝",n:"Сердце"},{i:"🎈",n:"Шарик"},{i:"🍭",n:"Леденец"}]},
-{name:"Сладкий",ico:"🧁",tag:"Десерты",p:[{i:"🎂",n:"Торт"},{i:"🍩",n:"Пончик"},{i:"🍫",n:"Шоколад"},{i:"🍓",n:"Клубника"}]},
-{name:"Романтик",ico:"💐",tag:"Цветы и любовь",p:[{i:"🌹",n:"Роза"},{i:"💌",n:"Письмо"},{i:"💍",n:"Кольцо"},{i:"💖",n:"Сияние"}]},
-{name:"Геймерский",ico:"🎮",tag:"Для игроков",p:[{i:"🕹️",n:"Джойстик"},{i:"🎧",n:"Наушники"},{i:"💻",n:"Ноутбук"},{i:"🏆",n:"Кубок"}]},
-{name:"Автопарк",ico:"🏎️",tag:"Быстрые тачки",p:[{i:"🛵",n:"Скутер"},{i:"🚙",n:"Джип"},{i:"🏎️",n:"Болид"},{i:"🚁",n:"Вертолёт"}]},
-{name:"Киберпанк",ico:"🤖",tag:"Будущее",p:[{i:"🦾",n:"Рука"},{i:"🛸",n:"НЛО"},{i:"⚡",n:"Энергия"},{i:"🧬",n:"ДНК"}]},
-{name:"Пиратский",ico:"🏴‍☠️",tag:"Сокровища",p:[{i:"🪙",n:"Дублон"},{i:"🧭",n:"Компас"},{i:"🗡️",n:"Сабля"},{i:"💰",n:"Сундук"}]},
-{name:"Космический",ico:"🚀",tag:"Галактика",p:[{i:"🌙",n:"Луна"},{i:"🪐",n:"Сатурн"},{i:"☄️",n:"Комета"},{i:"👽",n:"Пришелец"}]},
-{name:"Драконий",ico:"🐉",tag:"Мифы",p:[{i:"🥚",n:"Яйцо"},{i:"🔥",n:"Пламя"},{i:"🛡️",n:"Щит"},{i:"🐉",n:"Дракон"}]},
-{name:"Божественный",ico:"👑",tag:"Редкий дроп",p:[{i:"💎",n:"Алмаз"},{i:"👑",n:"Корона"},{i:"⚜️",n:"Реликвия"},{i:"🌟",n:"Звезда"}]}
-];
-let inv=JSON.parse(localStorage.getItem('c_inv'))||[];
-let spin=false;
-const grid=document.getElementById('grid');
-data.forEach((c,idx)=>{
-grid.innerHTML+=`<div class="case"><div><div class="c-ico">${c.ico}</div><div class="c-name">${c.name}</div><div class="c-tag">${c.tag}</div></div><button class="btn" onclick="go(${idx})">Открыть • ∞ ⭐️</button></div>`;
-});
-const tr=document.getElementById('track');
-for(let k=0;k<16;k++){const x=data[9].p[k%4];tr.innerHTML+=`<div class="card">${x.i}<span>${x.n}</span></div>`;}
-function drawInv(){
-const el=document.getElementById('inv');
-document.getElementById('cnt').innerText=inv.length;
-el.innerHTML='';
-inv.slice().reverse().forEach(x=>{el.innerHTML+=`<div class="inv-el">${x.i}<div>${x.n}</div></div>`;});
-localStorage.setItem('c_inv',JSON.stringify(inv));
+const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();}
+const rn=new Array('Обычный','Редкий','Эпический','Легендарный');
+const D=new Array(
+{n:"Новичок",i:"📦",c:10,p:new Array({e:"🧸",t:"Мишка",v:5,r:0},{e:"💝",t:"Сердце",v:8,r:0},{e:"🎈",t:"Шарик",v:12,r:1},{e:"🌹",t:"Роза",v:25,r:2})},
+{n:"Сладкий",i:"🧁",c:25,p:new Array({e:"🍩",t:"Пончик",v:12,r:0},{e:"🍫",t:"Шоколад",v:20,r:0},{e:"🎂",t:"Торт",v:35,r:1},{e:"🍓",t:"Клубника",v:60,r:3})},
+{n:"Романтик",i:"💐",c:50,p:new Array({e:"💌",t:"Письмо",v:25,r:0},{e:"💐",t:"Букет",v:45,r:1},{e:"💍",t:"Кольцо",v:80,r:2},{e:"💖",t:"Сердце VIP",v:150,r:3})},
+{n:"Геймерский",i:"🎮",c:100,p:new Array({e:"🕹️",t:"Джойстик",v:50,r:0},{e:"🎧",t:"Наушники",v:90,r:1},{e:"💻",t:"Ноутбук",v:160,r:2},{e:"🏆",t:"Кубок",v:300,r:3})},
+{n:"Автопарк",i:"🏎️",c:250,p:new Array({e:"🛵",t:"Скутер",v:120,r:0},{e:"🚙",t:"Джип",v:220,r:1},{e:"🏎️",t:"Болид",v:400,r:2},{e:"🚁",t:"Вертолёт",v:750,r:3})},
+{n:"Киберпанк",i:"🤖",c:500,p:new Array({e:"⚡",t:"Энергия",v:250,r:0},{e:"🦾",t:"Рука",v:450,r:1},{e:"🛸",t:"НЛО",v:850,r:2},{e:"🧬",t:"Геном",v:1500,r:3})},
+{n:"Пиратский",i:"🏴‍☠️",c:1000,p:new Array({e:"🪙",t:"Дублон",v:500,r:0},{e:"🧭",t:"Компас",v:900,r:1},{e:"🗡️",t:"Сабля",v:1700,r:2},{e:"💰",t:"Сундук",v:3000,r:3})},
+{n:"Космический",i:"🚀",c:2500,p:new Array({e:"🌙",t:"Луна",v:1200,r:0},{e:"🪐",t:"Сатурн",v:2200,r:1},{e:"☄️",t:"Комета",v:4200,r:2},{e:"🚀",t:"Звездолёт",v:7500,r:3})},
+{n:"Драконий",i:"🐉",c:5000,p:new Array({e:"🥚",t:"Яйцо",v:2500,r:0},{e:"🔥",t:"Пламя",v:4500,r:1},{e:"🛡️",t:"Щит",v:8500,r:2},{e:"🐉",t:"Дракон",v:15000,r:3})},
+{n:"Божественный",i:"👑",c:10000,p:new Array({e:"⚜️",t:"Реликвия",v:5000,r:1},{e:"💎",t:"Алмаз",v:9500,r:2},{e:"👑",t:"Корона",v:18000,r:3},{e:"🌟",t:"Сверхновая",v:35000,r:3})}
+);
+let bal=localStorage.getItem('sb')!==null?Number(localStorage.getItem('sb')):50;
+let inv=JSON.parse(localStorage.getItem('si')||'null')||new Array();
+let ld=Number(localStorage.getItem('sd'))||0,op=false;
+const gd=document.getElementById('gd');
+D.forEach((c,x)=>{gd.innerHTML+='<div class="cs"><div><div class="ci">'+c.i+'</div><div class="cn">'+c.n+'</div><div class="ct">'+c.p[0].v+'–'+c.p[3].v+' ⭐️</div></div><button class="btn" onclick="oc('+x+')">'+c.c.toLocaleString()+' ⭐️</button></div>';});
+function sy(){
+document.getElementById('bl').innerText=bal.toLocaleString();document.getElementById('cn').innerText=inv.length;
+localStorage.setItem('sb',bal);localStorage.setItem('si',JSON.stringify(inv));
+
+const el=document.getElementById('iv');el.innerHTML='';
+inv.forEach((x,i)=>{el.innerHTML+=''+x.e+''+x.t+''+rn[x.r]+'+'+x.v.toLocaleString()+' ⭐️';});
 }
-function go(idx){
-if(spin)return;spin=true;
-document.querySelectorAll('.btn').forEach(b=>b.disabled=true);
-tr.style.transition='none';tr.style.transform='translateX(0px)';
-const pool=data[idx].p;let h='',win=null;
-for(let k=0;k<36;k++){const r=pool[Math.floor(Math.random()*pool.length)];if(k===30)win=r;h+=`<div class="card">${r.i}<span>${r.n}</span></div>`;}
-tr.innerHTML=h;
-window.scrollTo({top:0,behavior:'smooth'});
-setTimeout(()=>{tr.style.transition='transform 3.5s cubic-bezier(.12,.85,.22,1)';tr.style.transform=`translateX(-${30*94+42}px)`;},60);
-setTimeout(()=>{
-spin=false;document.querySelectorAll('.btn').forEach(b=>b.disabled=false);
-inv.push(win);drawInv();
+function ud(){
+const b=document.getElementById('db'),ms=86400000,df=Date.now()-ld;
+if(df>=ms){b.disabled=false;b.innerText='🎁 +500 ⭐️';}else{b.disabled=true;const l=ms-df;b.innerText='⏳ '+Math.floor(l/3600000)+'ч '+Math.floor((l%3600000)/60000)+'м';}
+}
+function cd(){
+if(Date.now()-ld<86400000)return;ld=Date.now();localStorage.setItem('sd',ld);bal+=500;sy();ud();
 if(tg?.HapticFeedback)tg.HapticFeedback.notificationOccurred('success');
-document.getElementById('wIco').innerText=win.i;
-document.getElementById('wName').innerText=win.n;
-document.getElementById('modal').style.display='flex';
-},3650);
+tg?.showAlert?tg.showAlert('Ежедневная награда: +500 ⭐️!'):alert('+500 ⭐️!');
 }
-function clrInv(){inv=[];drawInv();}
-drawInv();
-</script>
-</body>
-</html>
+function oc(x){
+if(op)return;const c=D[x];
+if(bal<c.c){tg?.showAlert?tg.showAlert('Недостаточно звёзд! Заберите бонус или напишите @nixliz.'):alert('Недостаточно звёзд!');return;}
+bal-=c.c;sy();op=true;
+const q=Math.random(),pi=q<.45?0:q<.75?1:q<.93?2:3,w=c.p[pi];
+const fs=document.getElementById('fs'),bs=document.getElementById('bs'),wc=document.getElementById('wc'),fl=document.getElementById('fl');
+document.getElementById('sb').innerText=c.i;bs.style.display='block';wc.style.display='none';fl.classList.remove('bm');fs.style.display='flex';
+if(tg?.HapticFeedback)tg.HapticFeedback.impactOccurred('medium');
+setTimeout(()=>{
+fl.classList.add('bm');bs.style.display='none';inv.unshift(w);sy();
+document.getElementById('wi').innerText=w.e;document.getElementById('wn').innerText=w.t;
+document.getElementById('wr').innerText=rn[w.r]+' • '+w.v.toLocaleString()+' ⭐️';
+document.getElementById('qs').innerText='Продать за '+w.v.toLocaleString()+' ⭐️';
+document.getElementById('qs').onclick=()=>{so(0);ca();};
+wc.style.display='flex';op=false;
+if(tg?.HapticFeedback)tg.HapticFeedback.notificationOccurred('success');
+},1600);
+}
+function ca(){document.getElementById('fs').style.display='none';}
+function so(i){bal+=inv[i].v;inv.splice(i,1);sy();}
+function sa(){if(!inv.length)return;inv.forEach(x=>bal+=x.v);inv=new Array();sy();}
+function ot(){document.getElementById('tm').style.display='flex';}
+function onx(){if(tg?.openTelegramLink)tg.openTelegramLink('t.me');}
+function cnx(){navigator.clipboard?.writeText('@nixliz');tg?.showAlert?tg.showAlert('Юзернейм @nixliz скопирован!'):alert('@nixliz скопирован!');}
+sy();ud();setInterval(ud,30000);
