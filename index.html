@@ -145,3 +145,66 @@ function ot(){document.getElementById('tm').style.display='flex';}
 function onx(){if(tg?.openTelegramLink)tg.openTelegramLink('t.me');}
 function cnx(){navigator.clipboard?.writeText('@nixliz');alert('Юзернейм @nixliz скопирован!');}
 sy();ud();
+<script>
+const tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready();tg.expand();}
+const rn=['Обычный','Редкий','Эпический','Легендарный'];
+const D=[
+{i:'📦',c:10,p:[{e:'🧸',t:'Мишка',v:5,r:0},{e:'💝',t:'Сердце',v:8,r:0},{e:'🎈',t:'Шарик',v:12,r:1},{e:'🌹',t:'Роза',v:25,r:2}]},
+{i:'🧁',c:25,p:[{e:'🍩',t:'Пончик',v:12,r:0},{e:'🍫',t:'Шоколад',v:20,r:0},{e:'🎂',t:'Торт',v:35,r:1},{e:'🍓',t:'Клубника',v:60,r:3}]},
+{i:'💐',c:50,p:[{e:'💌',t:'Письмо',v:25,r:0},{e:'💐',t:'Букет',v:45,r:1},{e:'💍',t:'Кольцо',v:80,r:2},{e:'💖',t:'Сердце VIP',v:150,r:3}]},
+{i:'🎮',c:100,p:[{e:'🕹️',t:'Джойстик',v:50,r:0},{e:'🎧',t:'Наушники',v:90,r:1},{e:'💻',t:'Ноутбук',v:160,r:2},{e:'🏆',t:'Кубок',v:300,r:3}]},
+{i:'🏎️',c:250,p:[{e:'🛵',t:'Скутер',v:120,r:0},{e:'🚙',t:'Джип',v:220,r:1},{e:'🏎️',t:'Болид',v:400,r:2},{e:'🚁',t:'Вертолёт',v:750,r:3}]},
+{i:'🤖',c:500,p:[{e:'⚡',t:'Энергия',v:250,r:0},{e:'🦾',t:'Рука',v:450,r:1},{e:'🛸',t:'НЛО',v:850,r:2},{e:'🧬',t:'Геном',v:1500,r:3}]},
+{i:'🏴‍☠️',c:1000,p:[{e:'🪙',t:'Дублон',v:500,r:0},{e:'🧭',t:'Компас',v:900,r:1},{e:'🗡️',t:'Сабля',v:1700,r:2},{e:'💰',t:'Сундук',v:3000,r:3}]},
+{i:'🚀',c:2500,p:[{e:'🌙',t:'Луна',v:1200,r:0},{e:'🪐',t:'Сатурн',v:2200,r:1},{e:'☄️',t:'Комета',v:4200,r:2},{e:'🚀',t:'Звездолёт',v:7500,r:3}]},
+{i:'🐉',c:5000,p:[{e:'🥚',t:'Яйцо',v:2500,r:0},{e:'🔥',t:'Пламя',v:4500,r:1},{e:'🛡️',t:'Щит',v:8500,r:2},{e:'🐉',t:'Дракон',v:15000,r:3}]},
+{i:'👑',c:10000,p:[{e:'⚜️',t:'Реликвия',v:5000,r:1},{e:'💎',t:'Алмаз',v:9500,r:2},{e:'👑',t:'Корона',v:18000,r:3},{e:'🌟',t:'Сверхновая',v:35000,r:3}]}
+];
+let bal=localStorage.getItem('sb')!==null?Number(localStorage.getItem('sb')):50;
+let inv=JSON.parse(localStorage.getItem('si')||'[]');
+let ld=Number(localStorage.getItem('sd'))||0,op=false;
+function sy(){
+document.getElementById('bl').innerText=bal.toLocaleString();
+document.getElementById('cn').innerText=inv.length;
+localStorage.setItem('sb',bal);localStorage.setItem('si',JSON.stringify(inv));
+const el=document.getElementById('iv');el.innerHTML='';
+for(let i=0;i<inv.length;i++){
+const x=inv[i];
+el.innerHTML+='<div class="ie r'+x.r+'">'+x.e+'<div class="nm">'+x.t+'</div><div class="rr">'+rn[x.r]+'</div><button class="sb" onclick="so('+i+')">+'+x.v.toLocaleString()+' ⭐️</button></div>';
+}}
+function ud(){
+const b=document.getElementById('db'),df=Date.now()-ld;
+if(df>=86400000){b.disabled=false;b.innerText='🎁 +500 ⭐️';}
+else{b.disabled=true;const l=86400000-df;b.innerText='⏳ '+Math.floor(l/3600000)+'ч '+Math.floor((l%3600000)/60000)+'м';}
+}
+function cd(){
+if(Date.now()-ld<86400000)return;
+ld=Date.now();localStorage.setItem('sd',ld);bal+=500;sy();ud();
+alert('Ежедневная награда: +500 ⭐️!');
+}
+function oc(x){
+if(op)return;const c=D[x];
+if(bal<c.c){alert('Недостаточно звёзд! Заберите бонус +500 или напишите @nixliz.');return;}
+bal-=c.c;sy();op=true;
+const q=Math.random(),pi=q<.45?0:q<.75?1:q<.93?2:3,w=c.p[pi];
+const fs=document.getElementById('fs'),bs=document.getElementById('bs'),wc=document.getElementById('wc');
+document.getElementById('sb').innerText=c.i;bs.style.display='block';wc.style.display='none';fs.style.display='flex';
+setTimeout(()=>{
+bs.style.display='none';inv.unshift(w);sy();
+document.getElementById('wi').innerText=w.e;document.getElementById('wn').innerText=w.t;
+document.getElementById('wr').innerText=rn[w.r]+' • '+w.v.toLocaleString()+' ⭐️';
+document.getElementById('qs').innerText='Продать за '+w.v.toLocaleString()+' ⭐️';
+document.getElementById('qs').onclick=function(){so(0);ca();};
+wc.style.display='flex';op=false;
+},1400);
+}
+function ca(){document.getElementById('fs').style.display='none';}
+function so(i){bal+=inv[i].v;inv.splice(i,1);sy();}
+function sa(){if(!inv.length)return;for(let i=0;i<inv.length;i++)bal+=inv[i].v;inv=[];sy();}
+function ot(){document.getElementById('tm').style.display='flex';}
+function onx(){if(tg&&tg.openTelegramLink)tg.openTelegramLink('https://t.me');}
+function cnx(){if(navigator.clipboard)navigator.clipboard.writeText('@nixliz');alert('Юзернейм @nixliz скопирован!');}
+sy();ud();setInterval(ud,30000);
+</script>
+</body>
+</html>
